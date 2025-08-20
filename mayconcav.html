@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Trang Chức Năng</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+    h2 { margin-bottom: 20px; }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      padding: 10px 15px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover { background: #0056b3; }
+    .hidden { display: none; }
+    .menu button {
+      width: 90%;
+      margin: 6px auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="loginBox">
+    <h2>Đăng nhập</h2>
+    <input type="text" id="username" placeholder="Tên đăng nhập">
+    <input type="password" id="password" placeholder="Mật khẩu">
+    <button onclick="login()">Đăng nhập</button>
+    <p id="error" style="color:red; font-size:14px;"></p>
+  </div>
+
+  <div class="container hidden" id="menuBox">
+    <h2>Menu Chức Năng</h2>
+    <div class="menu">
+      <button>Chức năng 1</button>
+      <button>Chức năng 2</button>
+      <button>Chức năng 3</button>
+      <button>Chức năng 4</button>
+      <button>Chức năng 5</button>
+      <button>Chức năng 6</button>
+      <button>Chức năng 7</button>
+      <button>Chức năng 8</button>
+      <button>Chức năng 9</button>
+      <button>Chức năng 10</button>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      const error = document.getElementById("error");
+
+      // Username & password mẫu
+      const correctUser = "admin";
+      const correctPass = "12345";
+
+      if (user === correctUser && pass === correctPass) {
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("menuBox").classList.remove("hidden");
+      } else {
+        error.textContent = "Sai tên đăng nhập hoặc mật khẩu!";
+      }
+    }
+  </script>
+</body>
+</html>
